@@ -1,0 +1,246 @@
+/* Dementia blog — calm, warm, accessible design.
+   Colours: deep teal/navy, warm amber accent, white.
+   Plain HTML + this single stylesheet. No external dependencies. */
+
+:root {
+  --navy: #143c4b;
+  --teal: #0f5a5e;
+  --teal-dark: #0b3f43;
+  --amber: #d98e32;
+  --amber-light: #fdf3e3;
+  --ink: #22333a;
+  --muted: #5a6b72;
+  --line: #dfe7e8;
+  --bg: #ffffff;
+  --bg-soft: #f4f7f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2, h3, .site-title, .nav a, .btn, .card h2, .meta {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--teal); }
+a:hover { color: var(--amber); }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.1rem 0;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+.site-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.site-title a { color: #fff; text-decoration: none; }
+.site-title a:hover { color: var(--amber); }
+.site-tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #cfe0e2;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.nav { margin-left: auto; }
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+}
+.nav a:hover, .nav a[aria-current="page"] {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.wrap-wide { max-width: 980px; }
+main { padding: 2.5rem 0 3rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--teal);
+  color: #fff;
+  padding: 3.5rem 0 3rem;
+  border-bottom: 6px solid var(--amber);
+}
+.hero h1 {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+  max-width: 34rem;
+  color: #e8f2f2;
+}
+.btn {
+  display: inline-block;
+  background: var(--amber);
+  color: #1d2b30;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+}
+.btn:hover { background: #e9a94e; color: #1d2b30; }
+
+/* ---------- Sections ---------- */
+.section-title {
+  font-size: 1.7rem;
+  color: var(--navy);
+  margin: 0 0 0.4rem;
+}
+.section-intro { color: var(--muted); margin: 0 0 2rem; }
+.about-blurb {
+  background: var(--amber-light);
+  border-left: 6px solid var(--amber);
+  padding: 1.4rem 1.6rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0 0 2.5rem;
+}
+.about-blurb h2 { margin-top: 0; color: var(--navy); font-size: 1.4rem; }
+.about-blurb p { margin-bottom: 0.6rem; }
+.about-blurb p:last-child { margin-bottom: 0; }
+
+/* ---------- Post cards ---------- */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.4rem;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  background: #fff;
+}
+.card:hover { border-color: var(--amber); }
+.card h2 { margin: 0 0 0.35rem; font-size: 1.35rem; line-height: 1.35; }
+.card h2 a { color: var(--navy); text-decoration: none; }
+.card h2 a:hover { color: var(--teal); text-decoration: underline; }
+.card p { margin: 0 0 0.8rem; color: var(--muted); }
+.meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.5rem;
+}
+.read-more { font-weight: 700; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+/* ---------- Article ---------- */
+.article h1 {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  color: var(--navy);
+  margin: 0 0 0.5rem;
+}
+.article .lede {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1.8rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 2px solid var(--line);
+}
+.article h2 {
+  color: var(--navy);
+  font-size: 1.45rem;
+  margin: 2rem 0 0.6rem;
+}
+.article h3 { color: var(--teal-dark); font-size: 1.2rem; margin: 1.5rem 0 0.4rem; }
+.article p { margin: 0 0 1.1rem; }
+.article ul, .article ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+.article li { margin-bottom: 0.5rem; }
+.callout {
+  background: var(--bg-soft);
+  border-left: 6px solid var(--teal);
+  padding: 1.1rem 1.4rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.6rem 0;
+}
+.callout p { margin: 0; }
+.callout strong { color: var(--navy); }
+
+/* ---------- More posts ---------- */
+.more-posts {
+  margin-top: 3rem;
+  padding-top: 1.8rem;
+  border-top: 2px solid var(--line);
+}
+.more-posts h2 { font-size: 1.3rem; color: var(--navy); margin: 0 0 0.8rem; }
+.more-posts ul { list-style: none; margin: 0; padding: 0; }
+.more-posts li { margin-bottom: 0.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #cfe0e2;
+  padding: 2rem 0;
+  font-size: 1rem;
+}
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: var(--amber); }
+.site-footer p { margin: 0 0 0.7rem; }
+.site-footer p:last-child { margin-bottom: 0; }
+.disclaimer {
+  background: var(--amber-light);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.disclaimer strong { color: var(--navy); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .hero h1 { font-size: 1.9rem; }
+  .article h1 { font-size: 1.7rem; }
+  .nav { margin-left: 0; width: 100%; }
+  .hero { padding: 2.5rem 0 2rem; }
+  main { padding: 1.8rem 0 2.2rem; }
+}
