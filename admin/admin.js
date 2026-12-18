@@ -1,5 +1,5 @@
-import { renderSite, ART, DAYS, esc, slugify, readingTime, money, clock } from '../lib/render.mjs';
-import { github } from './github.js';
+import { renderSite, ART, DAYS, esc, slugify, readingTime, money, clock } from '../lib/render.mjs?v=5';
+import { github } from './github.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view'), dialog = $('#dialog'), publishBtn = $('#publish');

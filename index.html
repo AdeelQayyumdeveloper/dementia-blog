@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#d3e2bc">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
@@ -40,125 +40,116 @@
   </div>
 </header>
 <main id="main">
-<div class="story" id="story">
-  <div class="loom" aria-hidden="true"><canvas></canvas></div>
-  <section class="scene" data-art="knot" data-bg="#d3e2bc">
-    <div class="say">
-      <h1>Understanding dementia, one step at a time</h1>
-      <p>Plain, honest information about dementia — what it is, how to spot the early signs, and how to support the people you love.</p>
-      <ul class="paths">
-        <li><a href="#worried">I’m worried about someone</a></li>
-        <li><a href="#caring">I’m caring for someone</a></li>
-        <li><a href="#child">I want to explain it to a child</a></li>
-      </ul>
+<div class="walk" id="walk">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <div class="track">
+      <section class="panel sage" data-art="knot" data-bg="#d3e2bc">
+        <div class="say">
+          <h1>Understanding dementia, one step at a time</h1>
+          <p>Plain, honest information about dementia — what it is, how to spot the early signs, and how to support the people you love.</p>
+          <ul class="paths">
+            <li><a href="#worried">I’m worried about someone</a></li>
+            <li><a href="#caring">I’m caring for someone</a></li>
+            <li><a href="#child">I want to explain it to a child</a></li>
+          </ul>
+        </div>
+        <div class="pic knot"><svg class="art draw" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 L40.0 168.0 L41.3 167.9 L45.1 167.2 L51.1 165.8 L59.1 163.2 L68.5 159.0 L78.7 153.1 L89.2 145.2 L99.5 135.4 L109.2 123.8 L117.9 110.9 L125.4 97.2 L131.6 83.4 L136.3 70.4 L139.5 59.0 L141.0 50.2 L140.8 44.8 L140.4 41.2 L140.5 38.7 L140.7 37.3 L141.2 37.0 L141.6 37.8 L141.9 39.6 L141.9 42.3 L141.3 45.7 L140.1 49.8 L138.0 54.4 L135.1 59.4 L131.2 64.6 L126.3 70.0 L120.5 75.3 L113.8 80.6 L106.4 85.7 L98.3 90.6 L89.8 95.2 L81.2 99.4 L72.6 103.4 L64.3 107.0 L56.4 110.3 L49.3 113.4 L43.1 116.2 L38.0 118.9 L34.0 121.4 L31.3 123.8 L29.9 126.2 L29.6 128.5 L30.5 130.8 L32.5 133.1 L35.3 135.3 L38.8 137.4 L42.8 139.3 L47.1 141.1 L51.6 142.6 L55.9 143.7 L60.0 144.4 L63.7 144.6 L67.0 144.2 L69.7 143.1 L71.9 141.2 L73.7 138.6 L75.0 135.1 L76.0 130.8 L76.8 125.7 L77.7 119.9 L78.7 113.3 L80.0 106.2 L81.7 98.6 L84.1 90.7 L87.2 82.6 L91.1 74.5 L95.8 66.5 L101.2 58.9 L107.4 51.9 L114.3 45.5 L121.5 40.0 L129.1 35.5 L136.8 32.2 L144.4 30.0 L151.6 29.1 L158.2 29.5 L164.0 31.2 L168.8 34.2 L172.6 38.3 L175.0 43.5 L176.2 49.7 L176.1 56.7 L174.7 64.4 L172.1 72.5 L168.4 80.9 L163.7 89.5 L158.4 97.9 L152.5 106.1 L146.3 113.8 L140.0 121.0 L133.9 127.5 L128.0 133.2 L122.5 138.0 L117.6 142.0 L113.4 145.0 L109.8 147.1 L106.8 148.4 L104.4 148.8 L102.5 148.5 L101.0 147.5 L99.6 145.9 L98.4 143.8 L97.0 141.4 L95.4 138.7 L93.3 135.8 L90.8 132.7 L87.6 129.6 L83.8 126.5 L79.4 123.4 L74.4 120.4 L68.8 117.3 L62.9 114.4 L56.8 111.4 L50.6 108.4 L44.6 105.3 L39.1 102.1 L34.1 98.8 L29.9 95.3 L26.7 91.6 L24.7 87.7 L23.9 83.5 L24.4 79.2 L26.2 74.8 L29.3 70.2 L33.5 65.6 L38.9 61.1 L45.1 56.7 L52.1 52.6 L59.5 48.9 L67.3 45.7 L75.0 43.2 L82.6 41.4 L89.8 40.4 L96.4 40.4 L102.4 41.4 L107.6 43.5 L112.0 46.6 L115.5 50.7 L118.4 55.9 L120.5 62.0 L122.0 69.0 L123.1 76.7 L124.0 85.0 L124.8 93.7 L125.6 102.7 L126.6 111.7 L128.0 120.5 L129.8 129.0 L132.1 136.9 L135.0 144.1 L138.3 150.5 L142.1 155.8 L146.1 160.0 L150.4 163.0 L154.7 164.8 L158.8 165.3 L162.5 164.6 L165.7 162.6 L168.0 159.5 L169.5 155.4 L169.8 150.4 L169.0 144.6 L167.0 138.2 L163.7 131.4 L159.2 124.3 L153.5 117.0 L146.9 109.9 L139.4 102.9 L131.3 96.2 L122.8 89.9 L114.1 84.1 L105.5 78.9 L97.1 74.3 L89.2 70.4 L82.1 67.1 L75.7 64.4 L70.2 62.2 L65.8 60.6 L62.3 59.5 L59.8 58.8 L58.1 58.3 L57.2 58.2 L56.9 58.3 L57.1 58.5 L57.6 58.9 L58.1 59.4 L58.7 60.0 L59.0 60.7 L59.0 61.5 L58.5 62.5 L57.7 63.7 L56.4 65.2 L54.7 67.0 L52.7 69.1 L50.4 71.7 L48.1 74.7 L46.0 78.3 L44.1 82.3 L42.7 86.9 L42.0 92.0 L42.1 97.5 L43.8 103.9 L49.1 111.7 L57.4 120.4 L68.0 129.3 L80.3 137.8 L93.5 145.6 L106.6 152.2 L119.1 157.5 L130.3 161.6 L139.8 164.3 L147.3 166.1 L152.9 167.1 L156.6 167.6 L158.8 167.8 L159.8 167.9 L160.0 168.0 L200 168"/></svg><img src="images/people-wool.webp?v=5" alt="An older woman and her daughter winding red wool together" width="1500" height="1490" fetchpriority="high"></div>
+      </section>
+      <section class="panel" data-art="loops" data-bg="#fffbf0">
+        <img class="frame" src="images/woman-window.webp" alt="An older woman sitting by a window with a tangle of red wool in her lap" width="1400" height="933">
+        <div class="say">
+          <h2>At first, it can feel like one big knot</h2>
+          <p>Dementia touches millions of families, yet it is often misunderstood. Here it is in plain English — no jargon, no scare stories, just clear facts and practical help.</p>
+          <a class="btn" href="posts/what-is-dementia.html">Start with what dementia is</a>
+        </div>
+      </section>
+      <section class="panel butter" id="worried" data-art="cup" data-bg="#f7e2a4">
+        <div class="say">
+          <h2>You’re worried about someone</h2>
+          <p>Start with a calm moment and a conversation. Ten early signs, each shown next to what normal ageing usually looks like.</p>
+          <a class="btn" href="posts/early-signs.html">See the ten early signs</a>
+        </div>
+        <div class="pic cup"><svg class="art draw" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 H114 H78 C54 152 44 122 44 78 H148 C148 86 148 92 147 98 C192 84 190 144 138 134 C143 122 146 110 147 98 C146 110 143 122 138 134 C133 150 126 160 114 168 H200"/></svg><img src="images/people-tea.webp?v=5" alt="An older man and his son talking over mugs of tea" width="1500" height="1437"></div>
+      </section>
+      <section class="panel blush" id="caring" data-art="house" data-bg="#f6d3c4">
+        <div class="say">
+          <h2>You’re caring for someone</h2>
+          <p>How to communicate, build a steady routine and make the home safer — and how to look after yourself too.</p>
+          <a class="btn" href="posts/caring-for-someone.html">Get day-to-day help</a>
+        </div>
+        <div class="pic house"><svg class="art draw" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 H84 H42 V92 L100 40 L128 65 V42 H143 V79 L158 92 V168 H118 V118 H84 V168 H200"/></svg><img src="images/people-walking.webp?v=5" alt="A woman walking arm in arm with an older man" width="942" height="1500"></div>
+      </section>
+      <section class="panel sky" id="child" data-art="kite" data-bg="#c4dfe8">
+        <div class="say">
+          <h2>You’re explaining it to a child</h2>
+          <p>Honest words at the right level for each age, so children can stay close to the person they love.</p>
+          <a class="btn" href="posts/talking-to-children.html">Find the right words</a>
+        </div>
+        <div class="pic kite"><svg class="art draw" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 C44 168 60 154 70 134 C80 112 102 126 120 106 L98 54 L148 18 L170 70 L120 106 L148 18 L120 106 C146 112 124 136 148 142 C170 148 160 168 200 168"/></svg><img src="images/people-kite.webp?v=5" alt="A grandfather and grandson pointing up at a kite" width="751" height="1500"></div>
+      </section>
     </div>
-    <div class="pic"><svg class="art" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 L40.0 168.0 L41.3 167.9 L45.1 167.2 L51.1 165.8 L59.1 163.2 L68.5 159.0 L78.7 153.1 L89.2 145.2 L99.5 135.4 L109.2 123.8 L117.9 110.9 L125.4 97.2 L131.6 83.4 L136.3 70.4 L139.5 59.0 L141.0 50.2 L140.8 44.8 L140.4 41.2 L140.5 38.7 L140.7 37.3 L141.2 37.0 L141.6 37.8 L141.9 39.6 L141.9 42.3 L141.3 45.7 L140.1 49.8 L138.0 54.4 L135.1 59.4 L131.2 64.6 L126.3 70.0 L120.5 75.3 L113.8 80.6 L106.4 85.7 L98.3 90.6 L89.8 95.2 L81.2 99.4 L72.6 103.4 L64.3 107.0 L56.4 110.3 L49.3 113.4 L43.1 116.2 L38.0 118.9 L34.0 121.4 L31.3 123.8 L29.9 126.2 L29.6 128.5 L30.5 130.8 L32.5 133.1 L35.3 135.3 L38.8 137.4 L42.8 139.3 L47.1 141.1 L51.6 142.6 L55.9 143.7 L60.0 144.4 L63.7 144.6 L67.0 144.2 L69.7 143.1 L71.9 141.2 L73.7 138.6 L75.0 135.1 L76.0 130.8 L76.8 125.7 L77.7 119.9 L78.7 113.3 L80.0 106.2 L81.7 98.6 L84.1 90.7 L87.2 82.6 L91.1 74.5 L95.8 66.5 L101.2 58.9 L107.4 51.9 L114.3 45.5 L121.5 40.0 L129.1 35.5 L136.8 32.2 L144.4 30.0 L151.6 29.1 L158.2 29.5 L164.0 31.2 L168.8 34.2 L172.6 38.3 L175.0 43.5 L176.2 49.7 L176.1 56.7 L174.7 64.4 L172.1 72.5 L168.4 80.9 L163.7 89.5 L158.4 97.9 L152.5 106.1 L146.3 113.8 L140.0 121.0 L133.9 127.5 L128.0 133.2 L122.5 138.0 L117.6 142.0 L113.4 145.0 L109.8 147.1 L106.8 148.4 L104.4 148.8 L102.5 148.5 L101.0 147.5 L99.6 145.9 L98.4 143.8 L97.0 141.4 L95.4 138.7 L93.3 135.8 L90.8 132.7 L87.6 129.6 L83.8 126.5 L79.4 123.4 L74.4 120.4 L68.8 117.3 L62.9 114.4 L56.8 111.4 L50.6 108.4 L44.6 105.3 L39.1 102.1 L34.1 98.8 L29.9 95.3 L26.7 91.6 L24.7 87.7 L23.9 83.5 L24.4 79.2 L26.2 74.8 L29.3 70.2 L33.5 65.6 L38.9 61.1 L45.1 56.7 L52.1 52.6 L59.5 48.9 L67.3 45.7 L75.0 43.2 L82.6 41.4 L89.8 40.4 L96.4 40.4 L102.4 41.4 L107.6 43.5 L112.0 46.6 L115.5 50.7 L118.4 55.9 L120.5 62.0 L122.0 69.0 L123.1 76.7 L124.0 85.0 L124.8 93.7 L125.6 102.7 L126.6 111.7 L128.0 120.5 L129.8 129.0 L132.1 136.9 L135.0 144.1 L138.3 150.5 L142.1 155.8 L146.1 160.0 L150.4 163.0 L154.7 164.8 L158.8 165.3 L162.5 164.6 L165.7 162.6 L168.0 159.5 L169.5 155.4 L169.8 150.4 L169.0 144.6 L167.0 138.2 L163.7 131.4 L159.2 124.3 L153.5 117.0 L146.9 109.9 L139.4 102.9 L131.3 96.2 L122.8 89.9 L114.1 84.1 L105.5 78.9 L97.1 74.3 L89.2 70.4 L82.1 67.1 L75.7 64.4 L70.2 62.2 L65.8 60.6 L62.3 59.5 L59.8 58.8 L58.1 58.3 L57.2 58.2 L56.9 58.3 L57.1 58.5 L57.6 58.9 L58.1 59.4 L58.7 60.0 L59.0 60.7 L59.0 61.5 L58.5 62.5 L57.7 63.7 L56.4 65.2 L54.7 67.0 L52.7 69.1 L50.4 71.7 L48.1 74.7 L46.0 78.3 L44.1 82.3 L42.7 86.9 L42.0 92.0 L42.1 97.5 L43.8 103.9 L49.1 111.7 L57.4 120.4 L68.0 129.3 L80.3 137.8 L93.5 145.6 L106.6 152.2 L119.1 157.5 L130.3 161.6 L139.8 164.3 L147.3 166.1 L152.9 167.1 L156.6 167.6 L158.8 167.8 L159.8 167.9 L160.0 168.0 L200 168"/></svg><img src="images/people-wool.webp" alt="An older woman and her daughter winding red wool together" width="1000" height="993"></div>
-  </section>
-  <section class="scene" data-art="loops" data-bg="#fffbf0">
-    <div class="say">
-      <h2>At first, it can feel like one big knot</h2>
-      <p>Dementia touches millions of families, yet it is often misunderstood. Here it is in plain English — no jargon, no scare stories, just clear facts and practical help.</p>
-      <a class="btn" href="posts/what-is-dementia.html">Start with what dementia is</a>
-    </div>
-  </section>
-  <section class="scene" id="worried" data-art="cup" data-bg="#f7e2a4">
-    <div class="say">
-      <h2>You’re worried about someone</h2>
-      <p>Start with a calm moment and a conversation. Ten early signs, each shown next to what normal ageing usually looks like.</p>
-      <a class="btn" href="posts/early-signs.html">See the ten early signs</a>
-    </div>
-    <div class="pic"><svg class="art" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 H114 H78 C54 152 44 122 44 78 H148 C148 86 148 92 147 98 C192 84 190 144 138 134 C143 122 146 110 147 98 C146 110 143 122 138 134 C133 150 126 160 114 168 H200"/></svg><img src="images/people-tea.webp" alt="An older man and his son talking over mugs of tea" width="1000" height="958" loading="lazy"></div>
-  </section>
-  <section class="scene" id="caring" data-art="house" data-bg="#d3e2bc">
-    <div class="say">
-      <h2>You’re caring for someone</h2>
-      <p>How to communicate, build a steady routine and make the home safer — and how to look after yourself too.</p>
-      <a class="btn" href="posts/caring-for-someone.html">Get day-to-day help</a>
-    </div>
-    <div class="pic"><svg class="art" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 H84 H42 V92 L100 40 L128 65 V42 H143 V79 L158 92 V168 H118 V118 H84 V168 H200"/></svg><img src="images/people-walking.webp" alt="A woman walking arm in arm with an older man" width="628" height="1000" loading="lazy"></div>
-  </section>
-  <section class="scene" id="child" data-art="kite" data-bg="#c4dfe8">
-    <div class="say">
-      <h2>You’re explaining it to a child</h2>
-      <p>Honest words at the right level for each age, so children can stay close to the person they love.</p>
-      <a class="btn" href="posts/talking-to-children.html">Find the right words</a>
-    </div>
-    <div class="pic"><svg class="art" viewBox="-6 0 212 190" aria-hidden="true"><path pathLength="1" d="M0 168 C44 168 60 154 70 134 C80 112 102 126 120 106 L98 54 L148 18 L170 70 L120 106 L148 18 L120 106 C146 112 124 136 148 142 C170 148 160 168 200 168"/></svg><img src="images/people-kite.webp" alt="A grandfather and grandson pointing up at a kite" width="501" height="1000" loading="lazy"></div>
-  </section>
+  </div>
 </div>
 
 <section class="truth" id="truth">
-  <p><span>Forgetting</span> <span>a</span> <span>name</span> <span>now</span> <span>and</span> <span>then</span> <span>is</span> <span>normal.</span> <span>Forgetting</span> <span>how</span> <span>to</span> <span>get</span> <span>home</span> <span>is</span> <span>not.</span></p>
+  <div>
+    <p class="big"><span>Forgetting</span> <span>a</span> <span>name</span> <span>now</span> <span>and</span> <span>then</span> <span>is</span> <span>normal.</span> <span>Forgetting</span> <span>how</span> <span>to</span> <span>get</span> <span>home</span> <span>is</span> <span>not.</span></p>
+    <a class="btn" href="posts/early-signs.html">Know the difference</a>
+  </div>
+  <img src="images/safe-hallway.webp" alt="A bright hallway at home, with a red cardigan on the hook by the door" width="1400" height="933" loading="lazy">
 </section>
 
-<section class="open" id="open">
-  <div><img src="images/hands-wool.webp" alt="Younger and older hands winding a ball of red wool together" width="1920" height="1080" loading="lazy"></div>
-</section>
-
-<section class="trail" id="trail">
+<section class="guides">
   <div class="wrap">
-    <h2>Follow the thread</h2>
-    <p class="intro">Guides to help you understand dementia and care with confidence.</p>
-    <svg class="line" aria-hidden="true"><path/></svg>
-    <article class="stop">
-      <img class="cover" src="images/woman-window.webp" alt="An older woman sitting by a window with a tangle of red wool in her lap" width="1400" height="933" loading="lazy">
-      <div>
+    <div class="top-line"><h2>Guides for every stage</h2><a href="articles.html">See all articles</a></div>
+    <ul class="mosaic">
+      <li>
+        <img class="cover" src="images/woman-window.webp" alt="An older woman sitting by a window with a tangle of red wool in her lap" width="1400" height="933" loading="lazy">
         <h3><a href="posts/what-is-dementia.html">What is dementia?</a></h3>
         <p>Dementia is not one illness, and it is not a normal part of ageing. Learn what it is, the main types, and what it is not.</p>
         <p class="meta">Understanding, 4 minute read</p>
-      </div>
-    </article>
-    <article class="stop">
-      <img class="cover" src="images/keys-fridge.webp" alt="House keys left on a fridge shelf beside the milk and eggs" width="1400" height="933" loading="lazy">
-      <div>
+      </li>
+      <li>
+        <img class="cover" src="images/keys-fridge.webp" alt="House keys left on a fridge shelf beside the milk and eggs" width="1400" height="933" loading="lazy">
         <h3><a href="posts/early-signs.html">10 early warning signs — and what&#39;s just normal ageing</a></h3>
         <p>Forgetting a name now and then is normal. Forgetting how to get home is not. Ten signs worth paying attention to, and what to do next.</p>
         <p class="meta">Early signs, 3 minute read</p>
-      </div>
-    </article>
-    <article class="stop">
-      <img class="cover" src="images/cardigan.webp" alt="A woman helping an older man button his red cardigan" width="1400" height="933" loading="lazy">
-      <div>
+      </li>
+      <li>
+        <img class="cover" src="images/cardigan.webp" alt="A woman helping an older man button his red cardigan" width="1400" height="933" loading="lazy">
         <h3><a href="posts/caring-for-someone.html">Caring for someone with dementia</a></h3>
         <p>Practical day-to-day help: how to communicate, build a steady routine, and make the home safer — and how to look after yourself too.</p>
         <p class="meta">Caring, 4 minute read</p>
-      </div>
-    </article>
-    <article class="stop">
-      <img class="cover" src="images/friends-walking.webp" alt="Four older friends laughing as they walk through a park" width="1400" height="933" loading="lazy">
-      <div>
+      </li>
+      <li>
+        <img class="cover" src="images/friends-walking.webp" alt="Four older friends laughing as they walk through a park" width="1400" height="933" loading="lazy">
         <h3><a href="posts/reducing-risk.html">Can you lower your risk of dementia?</a></h3>
         <p>No one can guarantee prevention, but research points to several habits that help protect the brain — from exercise and sleep to hearing and friendship.</p>
         <p class="meta">Prevention, 4 minute read</p>
-      </div>
-    </article>
-    <article class="stop">
-      <img class="cover" src="images/red-kite.webp" alt="A grandfather and granddaughter flying a red kite on a hill" width="1400" height="933" loading="lazy">
-      <div>
+      </li>
+      <li>
+        <img class="cover" src="images/red-kite.webp" alt="A grandfather and granddaughter flying a red kite on a hill" width="1400" height="933" loading="lazy">
         <h3><a href="posts/talking-to-children.html">Talking to children and teenagers about dementia</a></h3>
         <p>How to explain a grandparent&#39;s changing behaviour honestly, at the right level for each age — and how to help children stay close.</p>
         <p class="meta">Family, 4 minute read</p>
-      </div>
-    </article>
-    <article class="stop">
-      <img class="cover" src="images/chess.webp" alt="An older man laughing over a game of chess with friends" width="1400" height="933" loading="lazy">
-      <div>
+      </li>
+      <li>
+        <img class="cover" src="images/chess.webp" alt="An older man laughing over a game of chess with friends" width="1400" height="933" loading="lazy">
         <h3><a href="posts/dementia-myths.html">Dementia myths vs facts</a></h3>
         <p>&quot;It only affects old people.&quot; &quot;Memory loss means dementia.&quot; &quot;Nothing can be done.&quot; Six common myths, gently corrected.</p>
         <p class="meta">Myths, 3 minute read</p>
-      </div>
-    </article>
-    <p class="all"><a class="btn" href="articles.html">See all articles</a></p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="invite">
-  <div class="wrap">
+  <img src="images/hands-wool.webp" alt="Younger and older hands winding a ball of red wool together" width="1920" height="1080" loading="lazy">
+  <div>
     <h2>Would it help to talk to a doctor?</h2>
-    <div>
-      <p>See each doctor’s qualifications, fee and timings, choose a time, and send your request on WhatsApp.</p>
-      <a class="btn book" href="book.html">Book an appointment</a>
-    </div>
+    <p>See each doctor’s qualifications, fee and timings, choose a time, and send your request on WhatsApp.</p>
+    <a class="btn book" href="book.html">Book an appointment</a>
   </div>
 </section>
 </main>
@@ -183,7 +174,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js" defer></script>
-<script src="assets/home.js" defer></script>
+<script src="assets/site.js?v=5" defer></script>
+<script src="assets/home.js?v=5" defer></script>
 </body>
 </html>
