@@ -83,10 +83,10 @@ button, input, select { font: inherit; color: inherit; }
 @media (min-width: 50rem) { .scene { grid-template-columns: 1.1fr 1fr; min-height: 85vh; } }
 .live .loom { display: block; position: absolute; inset: 0; }
 .live canvas { display: block; position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; }
-.live .scene { position: relative; align-items: start; background: none !important; min-height: 165vh; padding-block: 0; }
+.live .scene { position: relative; align-items: start; background: none !important; min-height: 115vh; padding-block: 0; }
 .live .scene > .art { display: none; }
 .live .say { position: sticky; top: 24vh; padding-bottom: 2rem; }
-.live .scene[data-art=knot] { min-height: 150vh; }
+.live .scene[data-art=knot] { min-height: 110vh; }
 .live .scene[data-art=knot] .say { top: 15vh; margin-top: max(6.5rem, 15vh); }
 .live .say h1 { font-size: clamp(2.5rem, min(5.6vw, 9.2vh), 5rem); }
 .live .scene[data-art=loops] { grid-template-columns: 1fr; }
@@ -104,8 +104,8 @@ button, input, select { font: inherit; color: inherit; }
 
 .truth { background: var(--sky); padding-block: 5rem; }
 .truth p { width: min(68rem, 100% - 2.5rem); margin-inline: auto; font-size: clamp(2.2rem, 6.4vw, 5.6rem); font-weight: 750; line-height: 1.06; letter-spacing: -0.03em; }
-.live + .truth { min-height: 230vh; padding: 0; }
-.live + .truth p { position: sticky; top: 26vh; padding-bottom: 18vh; }
+.live + .truth { min-height: 150vh; padding: 0; }
+.live + .truth p { position: sticky; top: 26vh; padding-bottom: 10vh; }
 .live + .truth span { opacity: var(--o, 0.16); }
 
 .trail { padding-block: clamp(4rem, 9vw, 8rem); }

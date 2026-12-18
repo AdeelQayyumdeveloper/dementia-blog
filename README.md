@@ -10,7 +10,7 @@ Open `/admin/` on your website. From there you can:
 - add doctors with their photo, degree, fee and timings
 - set the WhatsApp number that receives booking requests
 
-To publish, connect the dashboard to GitHub under **Settings**. You need a fine-grained personal access token limited to this repository, with **Contents: Read and write**. It is kept in that browser tab only and forgotten when the tab closes. Never commit it or share it.
+To publish, connect the dashboard to GitHub under **Settings**. You need a fine-grained personal access token limited to this repository, with **Contents: Read and write**. It is forgotten when you close the tab, unless you tick “Stay connected on this device”. Never commit it or share it.
 
 This repository is public, so drafts and hidden doctors can be read here even though they are not on the website.
 

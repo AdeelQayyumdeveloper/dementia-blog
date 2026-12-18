@@ -18,7 +18,8 @@ function notice(text, good) {
 }
 function status() {
   $('#state').textContent = !gh ? 'Not connected' : changed() ? 'Changes not published yet' : 'Everything is published';
-  publishBtn.disabled = !gh || !changed() || editing;
+  publishBtn.textContent = gh ? 'Publish changes' : 'Connect to GitHub';
+  publishBtn.disabled = editing || (!!gh && !changed());
 }
 function adopt(files) {
   db = { content: {} };
@@ -34,13 +35,18 @@ async function loadPublic() {
   await Promise.all(slugs.map(async s => (files[`content/${s}.html`] = await get(`content/${s}.html`))));
   adopt(files);
 }
-const session = { get: () => { try { return JSON.parse(sessionStorage.getItem('gh')); } catch { return null; } }, set: v => { try { v ? sessionStorage.setItem('gh', JSON.stringify(v)) : sessionStorage.removeItem('gh'); } catch {} } };
+// The key stays in this tab, or on this device if the person ticks "Stay connected".
+const session = {
+  get: () => { for (const s of [() => sessionStorage, () => localStorage]) try { const v = JSON.parse(s().getItem('gh')); if (v) return v; } catch {} return null; },
+  set: (v, keep) => { try { sessionStorage.removeItem('gh'); localStorage.removeItem('gh'); if (v) (keep ? localStorage : sessionStorage).setItem('gh', JSON.stringify(v)); } catch {} }
+};
 
 async function connect(details) {
   const g = github(details), files = await g.load();
-  adopt(files); gh = g; session.set(details);
+  adopt(files); gh = g;
 }
 publishBtn.addEventListener('click', async () => {
+  if (!gh) { location.hash = 'settings'; $('[name=token]')?.focus(); return; }
   publishBtn.disabled = true; $('#state').textContent = 'Publishing…';
   try {
     const files = { ...renderSite(db) };
@@ -333,18 +339,20 @@ function settings() {
     <div><button class="btn" type="submit">Keep settings</button></div>
   </form>
   <hr style="margin-block:2.5rem;border:0;border-top:2px solid var(--leaf)">
-  ${gh ? `<h2>Connected to GitHub</h2><p class="hint" style="margin-block:.6rem 1rem">You can publish from this tab until you close it or disconnect.</p><button class="ghost" id="off" type="button">Disconnect</button>` : `
+  ${gh ? `<h2>Connected to GitHub</h2><p class="hint" style="margin-block:.6rem 1rem">Disconnect when you finish on a shared computer. It removes the key from this browser.</p><button class="ghost" id="off" type="button">Disconnect</button>` : `
   <h2>Connect to GitHub</h2>
-  <p class="hint">You need a key so that only you can publish. It stays in this browser tab and is forgotten when you close it. Never share it or send it to anyone.</p>
+  <p class="hint">You need a key so that only you can publish. Never share it or send it to anyone.</p>
   <ol class="steps">
-    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new key page</a>.</li>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Dementia+blog+dashboard&contents=write" target="_blank" rel="noopener">GitHub’s new key page</a>.</li>
     <li>Under “Repository access”, choose “Only select repositories” and pick this website’s repository.</li>
-    <li>Under “Permissions”, set “Contents” to “Read and write”. Leave the rest alone.</li>
+    <li>Under “Permissions”, check that “Contents” is set to “Read and write”. Leave the rest alone.</li>
     <li>Create the key, copy it and paste it here.</li>
   </ol>
   <form class="form" id="join" novalidate>
     <div class="two">${field('Repository', 'repo', s.repo, 'required')}${field('Branch', 'branch', s.branch || 'main', 'required', 'The branch your website is published from.')}</div>
     ${field('GitHub key', 'token', '', 'required type="password" autocomplete="off"')}
+    ${check('Stay connected on this device', 'keep', false)}
+    <p class="hint">Tick this only on your own phone or computer. Otherwise the key is forgotten when you close this tab.</p>
     <div><button class="btn" type="submit">Connect</button></div>
   </form>`}`;
   $('#edit').onsubmit = e => {
@@ -360,10 +368,11 @@ function settings() {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(e.target)), b = $('button', e.target);
     for (const k in v) v[k] = v[k].trim();
+    const keep = 'keep' in v; delete v.keep;
     if (!v.token || !/^[\w.-]+\/[\w.-]+$/.test(v.repo) || !v.branch) return notice('Fill in the repository (owner/name), branch and key.');
     if (changed() && !await ask(`<h2>Connect and lose changes?</h2><p>Connecting loads the latest site from GitHub. Changes you made before connecting will be lost.</p>${buttons('Connect anyway', true)}`)) return;
     b.disabled = true; b.textContent = 'Connecting…';
-    try { await connect(v); notice('Connected. You can publish now.', true); settings(); } catch (err) { notice(err.message); b.disabled = false; b.textContent = 'Connect'; }
+    try { await connect(v); session.set(v, keep); notice('Connected. You can publish now.', true); settings(); } catch (err) { notice(err.message); b.disabled = false; b.textContent = 'Connect'; }
     status();
   };
 }
@@ -387,8 +396,8 @@ addEventListener('hashchange', route);
 (async () => {
   const s = session.get();
   let trouble = '';
-  if (s) try { await connect(s); } catch (e) { trouble = e.message; session.set(null); }
+  if (s) try { await connect(s); } catch (e) { trouble = e.message; if (e.status === 401) session.set(null); }
   if (!db) try { await loadPublic(); } catch { view.innerHTML = '<p>The site’s files could not be loaded. Open this page from your website, not as a file on your computer.</p>'; return; }
   route();
-  if (trouble) notice(trouble); else if (!gh) notice('You can look around, but you need to connect to GitHub in Settings before you can publish.');
+  if (trouble) notice(trouble); else if (!gh) notice('You can look around, but you need to connect to GitHub before you can publish.');
 })();
