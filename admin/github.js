@@ -9,7 +9,7 @@ export function github({ token, repo, branch }) {
     try {
       r = await fetch(`${API}/repos/${repo}${path}`, {
         method, cache: 'no-store', body: body && JSON.stringify(body),
-        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
       });
     } catch { throw new GitHubError('GitHub could not be reached. Check your internet connection and try again.'); }
     if (r.ok) return r.json();
