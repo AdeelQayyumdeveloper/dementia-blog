@@ -54,6 +54,9 @@
       }
       return even([[-40, ground], ...pts, [W + 40, ground]], N);
     });
+    // The kite climbs away as the story ends.
+    const kite = raw[raw.length - 1], rise = H * (wide ? 0.2 : 0.22);
+    shapes.push(even([[-40, ground], ...kite.map(([x, y]) => [left + x / 200 * size + (168 - y) / 150 * size * 0.1, ground + (y - 168) / 200 * size - rise * smooth(clamp((168 - y) / 60))]), [W + 40, ground]], N));
     const y0 = story.getBoundingClientRect().top + scrollY;
     stops = scenes.map(s => s.getBoundingClientRect().top + scrollY - y0);
     stops.push(story.offsetHeight);
@@ -67,12 +70,11 @@
     if (y > story.offsetHeight + 50) return;
     let k = 0;
     while (k < scenes.length - 1 && y >= stops[k + 1]) k++;
-    // Each drawing holds still while its words are read, then changes as the next words arrive.
-    const span = stops[k + 1] - stops[k], rest = span - H * 0.85;
-    const p = k === scenes.length - 1 ? 0 : clamp((y - stops[k] - rest * 0.75) / (span - rest * 0.75 - H * 0.08));
+    // The thread follows the scroll the whole way: every bit of scrolling reshapes it.
+    const p = clamp((y - stops[k]) / (stops[k + 1] - stops[k]));
     const A = shapes[k], B = shapes[Math.min(k + 1, shapes.length - 1)];
     for (let i = 0; i < N; i++) {
-      const e = smooth(clamp(p * 1.7 - (i / N) * 0.7));
+      const e = smooth(clamp(p * 1.3 - (i / N) * 0.3));
       const lift = Math.sin(Math.PI * e) * Math.sin(i / N * 19) * H * 0.03;
       cur[2 * i] = A[2 * i] + (B[2 * i] - A[2 * i]) * e;
       cur[2 * i + 1] = A[2 * i + 1] + (B[2 * i + 1] - A[2 * i + 1]) * e + lift;
@@ -83,6 +85,7 @@
     ctx.fillRect(0, 0, W, canvas.clientHeight);
 
     const intro = clamp((performance.now() - born) / 1900), end = Math.ceil(N * (1 - (1 - intro) ** 3));
+    const flow = (((y * 0.035) % 2) + 2) % 2; // the wool runs along its own path as you scroll
     ctx.lineJoin = 'round';
     // Drawn in short lengths, each with a gap of background around it, so crossings read as over and under.
     for (let a = 0; a < end - 1; a += 7) {
@@ -97,9 +100,9 @@
       line(Math.max(0, a - 3), b, thick, '#c23e2b', 'round');
       // The twist of the wool.
       ctx.beginPath();
-      for (let i = Math.max(1, a - 2); i < b; i += 2) {
+      for (let i = Math.max(1, a - (a % 2) - 1); i < b - 1; i += 2) {
         const dx = cur[2 * i + 2] - cur[2 * i - 2], dy = cur[2 * i + 3] - cur[2 * i - 1], l = Math.hypot(dx, dy) || 1;
-        const ux = dx / l * thick * 0.3, uy = dy / l * thick * 0.3, X = cur[2 * i], Y = cur[2 * i + 1];
+        const ux = dx / l * thick * 0.3, uy = dy / l * thick * 0.3, X = cur[2 * i] + dx / 2 * flow, Y = cur[2 * i + 1] + dy / 2 * flow;
         ctx.moveTo(X - ux - uy, Y - uy + ux);
         ctx.lineTo(X + ux + uy, Y + uy - ux);
       }
@@ -120,7 +123,8 @@
   // "Forgetting a name now and then is normal..." fills in word by word.
   const truth = document.getElementById('truth'), words = [...truth.querySelectorAll('span')];
   const fill = () => {
-    const r = truth.getBoundingClientRect(), p = clamp((innerHeight * 0.55 - r.top) / (r.height - innerHeight * 0.75));
+    const r = truth.getBoundingClientRect(), from = innerHeight * 0.6, to = innerHeight * 0.26 + truth.firstElementChild.offsetHeight - r.height;
+    const p = clamp((from - r.top) / (from - to));
     words.forEach((w, i) => w.style.setProperty('--o', clamp((p * (words.length + 2) - i), 0.16)));
   };
   addEventListener('scroll', fill, { passive: true });

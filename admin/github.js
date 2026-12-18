@@ -20,7 +20,7 @@ export function github({ token, repo, branch }) {
       409: 'GitHub is busy with this repository. Wait a moment and publish again.',
       422: 'The site changed on GitHub after you opened the dashboard. Copy any text you need, reload the page, then make your change again.'
     }[r.status];
-    throw new GitHubError(why || `GitHub returned an error (${r.status}). Try again in a moment.`);
+    throw Object.assign(new GitHubError(why || `GitHub returned an error (${r.status}). Try again in a moment.`), { status: r.status });
   };
   const text = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
   let head, tree, paths;
