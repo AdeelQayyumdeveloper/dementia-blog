@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "what-is-dementia",
+    "title": "What is dementia?",
+    "category": "Understanding",
+    "art": "knot",
+    "summary": "Dementia is not one illness, and it is not a normal part of ageing. Learn what it is, the main types, and what it is not.",
+    "lede": "Dementia is not a single illness. It is a word for a group of symptoms — problems with memory, thinking, language and judgement — caused by damage to the brain. It is not a normal part of getting older.",
+    "description": "What is dementia? The main types — Alzheimer's, vascular, Lewy body and frontotemporal — and what dementia is not.",
+    "date": "",
+    "status": "published",
+    "featured": true
+  },
+  {
+    "slug": "early-signs",
+    "title": "10 early warning signs — and what's just normal ageing",
+    "category": "Early signs",
+    "art": "key",
+    "summary": "Forgetting a name now and then is normal. Forgetting how to get home is not. Ten signs worth paying attention to, and what to do next.",
+    "lede": "Everyone forgets things sometimes. But some changes are worth paying attention to. Here are ten early signs of dementia, each shown next to what normal ageing usually looks like.",
+    "description": "Ten early warning signs of dementia — and how they differ from normal ageing. What to watch for, and what to do next.",
+    "date": "",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "caring-for-someone",
+    "title": "Caring for someone with dementia",
+    "category": "Caring",
+    "art": "house",
+    "summary": "Practical day-to-day help: how to communicate, build a steady routine, and make the home safer — and how to look after yourself too.",
+    "lede": "Caring for someone with dementia is a mix of small, practical things done with patience — and looking after yourself along the way. Here is what helps, day to day.",
+    "description": "Practical day-to-day caregiving for someone with dementia: communication, routine, safety at home, and looking after yourself.",
+    "date": "",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "reducing-risk",
+    "title": "Can you lower your risk of dementia?",
+    "category": "Prevention",
+    "art": "heart",
+    "summary": "No one can guarantee prevention, but research points to several habits that help protect the brain — from exercise and sleep to hearing and friendship.",
+    "lede": "There is no guaranteed way to prevent dementia. But research over the past decade has identified a number of factors that influence risk — and several of them are within our control.",
+    "description": "Evidence-based ways to lower your risk of dementia: exercise, sleep, hearing, social connection and blood pressure.",
+    "date": "",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "talking-to-children",
+    "title": "Talking to children and teenagers about dementia",
+    "category": "Family",
+    "art": "kite",
+    "summary": "How to explain a grandparent's changing behaviour honestly, at the right level for each age — and how to help children stay close.",
+    "lede": "When a grandparent develops dementia, children notice — even if nobody tells them. Honest, age-appropriate explanations help them far more than silence does.",
+    "description": "How to explain dementia to children and teenagers honestly, at the right level for their age, and help them stay close to a grandparent.",
+    "date": "",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "dementia-myths",
+    "title": "Dementia myths vs facts",
+    "category": "Myths",
+    "art": "bubble",
+    "summary": "\"It only affects old people.\" \"Memory loss means dementia.\" \"Nothing can be done.\" Six common myths, gently corrected.",
+    "lede": "Dementia is surrounded by misunderstandings. Some are harmless; others stop people getting help, or make life harder for those living with it. Here are six of the most common myths — and the facts.",
+    "description": "Six common myths about dementia — and the facts that correct them.",
+    "date": "",
+    "status": "published",
+    "featured": false
+  }
+]

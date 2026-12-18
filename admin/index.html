@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self' blob:; base-uri 'self'; form-action 'none'">
+<title>Dashboard | Dementia — A Gentle Guide</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="bar">
+  <strong>Dashboard</strong>
+  <nav aria-label="Dashboard">
+    <a href="#articles">Articles</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <p id="state" role="status"></p>
+  <button class="btn book" id="publish" type="button" disabled>Publish changes</button>
+</header>
+<p id="notice" role="alert" hidden></p>
+<main id="view" tabindex="-1"><p>Loading…</p></main>
+<dialog id="dialog"></dialog>
+<noscript><p>The dashboard needs JavaScript turned on.</p></noscript>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

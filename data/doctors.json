@@ -1,0 +1,103 @@
+[
+  {
+    "id": "doctor-1",
+    "name": "Dr. Name Surname",
+    "specialty": "Neurologist",
+    "degree": "MBBS, FCPS (Neurology)",
+    "experience": "12 years",
+    "bio": "Memory assessment, diagnosis and treatment reviews.",
+    "fee": 3000,
+    "minutes": 30,
+    "place": "Clinic or video call",
+    "photo": "",
+    "whatsapp": "",
+    "hours": [
+      {
+        "day": 1,
+        "from": "17:00",
+        "to": "20:00"
+      },
+      {
+        "day": 3,
+        "from": "17:00",
+        "to": "20:00"
+      },
+      {
+        "day": 5,
+        "from": "17:00",
+        "to": "20:00"
+      }
+    ],
+    "sample": true,
+    "visible": true
+  },
+  {
+    "id": "doctor-2",
+    "name": "Dr. Name Surname",
+    "specialty": "Psychiatrist for older adults",
+    "degree": "MBBS, MRCPsych",
+    "experience": "9 years",
+    "bio": "Mood, sleep, anxiety and behaviour changes alongside dementia.",
+    "fee": 2500,
+    "minutes": 30,
+    "place": "Clinic or video call",
+    "photo": "",
+    "whatsapp": "",
+    "hours": [
+      {
+        "day": 2,
+        "from": "15:00",
+        "to": "18:00"
+      },
+      {
+        "day": 4,
+        "from": "15:00",
+        "to": "18:00"
+      },
+      {
+        "day": 6,
+        "from": "15:00",
+        "to": "18:00"
+      }
+    ],
+    "sample": true,
+    "visible": true
+  },
+  {
+    "id": "doctor-3",
+    "name": "Dr. Name Surname",
+    "specialty": "Geriatrician",
+    "degree": "MBBS, MRCP (UK)",
+    "experience": "15 years",
+    "bio": "General health, medicines and falls in later life.",
+    "fee": 2800,
+    "minutes": 20,
+    "place": "Clinic or video call",
+    "photo": "",
+    "whatsapp": "",
+    "hours": [
+      {
+        "day": 1,
+        "from": "10:00",
+        "to": "13:00"
+      },
+      {
+        "day": 2,
+        "from": "10:00",
+        "to": "13:00"
+      },
+      {
+        "day": 3,
+        "from": "10:00",
+        "to": "13:00"
+      },
+      {
+        "day": 4,
+        "from": "10:00",
+        "to": "13:00"
+      }
+    ],
+    "sample": true,
+    "visible": true
+  }
+]
