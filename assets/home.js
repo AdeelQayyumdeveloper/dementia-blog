@@ -16,6 +16,11 @@
   };
   const raw = scenes.map(s => { const p = s.querySelector('.art path'); return p ? sample(p.getAttribute('d'), 600) : null; });
 
+  // Who stands by each drawing: centre and height, in the drawing's own 200-unit scale.
+  const spots = { knot: [34, 92], cup: [94, 78], house: [100, 74], kite: [38, 92] };
+  const folk = scenes.map(s => { const img = s.querySelector('.pic img'); if (!img) return null; img.onload = () => ask(); return { img, at: spots[s.dataset.art] }; });
+  addEventListener('load', () => folk.forEach(f => f && (f.img.loading = 'eager')));
+
   // Spread n points evenly along a line.
   const even = (pts, n) => {
     const at = [0];
@@ -31,7 +36,7 @@
     return out;
   };
 
-  let W, H, shapes, thick, stops, born = performance.now(), queued = false;
+  let W, H, shapes, thick, stops, frame, born = performance.now(), queued = false;
   function layout() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = Math.min(canvas.clientHeight, innerHeight);
@@ -40,6 +45,7 @@
     const wide = W >= 800;
     const size = wide ? Math.min(W * 0.44, H * 0.74) : Math.min(W * 0.86, H * 0.42, (H - 50 - (says[0].getBoundingClientRect().height + 100)) / 0.78 + 20);
     const ground = wide ? H * 0.86 : H - 34, left = wide ? Math.min(W * 0.75, W / 2 + 350) - size / 2 : (W - size) / 2;
+    frame = { left, size, ground };
     thick = clamp(size / 30, 8, 17);
     shapes = raw.map(r => {
       let pts;
@@ -109,6 +115,19 @@
       ctx.lineWidth = thick * 0.13; ctx.strokeStyle = '#e98a72'; ctx.lineCap = 'round'; ctx.stroke();
     }
 
+    // People walk in from the right as their drawing forms, and on to the left as it unravels.
+    const { left, size, ground } = frame, u = size / 200;
+    folk.forEach((f, i) => {
+      if (!f || !f.img.complete || !f.img.naturalWidth) return;
+      const come = i === 0 ? 1 : i === k ? 1 : i === k + 1 ? smooth(clamp((p - 0.5) / 0.45)) : 0;
+      const go = i !== k || k === scenes.length - 1 ? 0 : smooth(clamp((p - 0.3) / 0.28));
+      if (!come || i < k || go === 1) return;
+      const h = f.at[1] * u, w = h * f.img.naturalWidth / f.img.naturalHeight, drift = i === k ? p : p - 1;
+      ctx.globalAlpha = come * (1 - go) * (i === 0 ? clamp(intro * 2 - 0.6) : 1);
+      ctx.drawImage(f.img, left + f.at[0] * u - w / 2 + (1 - come) * size * 0.35 - go * size * 0.35 - drift * size * 0.06, ground - h - thick * 0.25, w, h);
+      ctx.globalAlpha = 1;
+    });
+
     says.forEach((s, i) => {
       const top = scenes[i].getBoundingClientRect(), r = s.getBoundingClientRect();
       const inn = i ? clamp(1 - (r.top - H * 0.28) / (H * 0.15)) : 1, out = clamp((top.bottom - H * 0.62) / (H * 0.22));
@@ -129,32 +148,39 @@
   };
   addEventListener('scroll', fill, { passive: true });
 
-  // One continuous thread through all the article drawings.
+  // The photo of hands winding wool grows from a window to the full width.
+  const open = document.getElementById('open');
+  open.classList.add('opening');
+  const grow = () => {
+    const r = open.getBoundingClientRect(), p = clamp((innerHeight - r.top) / r.height), q = 1 - clamp(p / 0.92), set = (k, v) => open.style.setProperty(k, v);
+    if (r.bottom < -50 || p === 0) return;
+    set('--i', `${q * 24}%`); set('--j', `${q * 32}%`); set('--r', `${q * 30}px`); set('--z', 1 + (1 - p) * 0.35);
+  };
+  addEventListener('scroll', grow, { passive: true });
+
+  // One continuous thread running from photo to photo.
   const trail = document.getElementById('trail'), box = trail.querySelector('.wrap'), path = trail.querySelector('.line path');
-  const arts = [...trail.querySelectorAll('.stop .art')], local = arts.map(a => sample(a.firstElementChild.getAttribute('d'), 160));
+  const covers = [...trail.querySelectorAll('.stop .cover')];
   let reach = [], total = 0, shown = 0, running = false;
   function weave() {
     trail.classList.add('threaded');
-    if (innerWidth < 800 || !arts.length) return void (reach = []);
+    if (innerWidth < 800 || !covers.length) return void (reach = []);
     const b = box.getBoundingClientRect(), pts = [];
-    arts.forEach((a, n) => {
-      const r = a.getBoundingClientRect(), k = r.width / 212, shape = local[n].map(([x, y]) => [r.left - b.left + (x + 6) * k, r.top - b.top + y * k]);
-      const s = shape[0];
-      if (pts.length) {
-        // A loose curve through the gap between one drawing and the next.
-        const e = pts[pts.length - 1], g = (s[1] - e[1]), right = e[0] > s[0] + 100;
-        const c = right ? [[e[0] + 110, e[1] + 10], [e[0] + 60, e[1] + g * 0.3], [(e[0] + s[0]) / 2, e[1] + g * 0.2], [s[0] - 190, e[1] + g * 0.12], [s[0] - 130, s[1]]] : [[s[0] + 60, e[1]], [s[0] - 10, e[1] + g * 0.25], [s[0] - 190, s[1]]];
-        const ctl = [e, ...c, s];
-        for (let i = 1; i < 60; i++) {
-          let q = ctl.map(v => [...v]);
-          while (q.length > 1) q = q.slice(1).map((v, j) => [q[j][0] + (v[0] - q[j][0]) * i / 60, q[j][1] + (v[1] - q[j][1]) * i / 60]);
-          pts.push(q[0]);
-        }
-      } else pts.push([-b.left - 20, s[1]]);
-      pts.push(...shape);
+    const spot = e => { const r = e.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, top: r.top - b.top, end: r.bottom - b.top }; };
+    const cubic = (p0, p1, p2, p3) => {
+      for (let i = 0; i <= 90; i++) {
+        const t = i / 90, m = 1 - t, mix = j => m * m * m * p0[j] + 3 * m * m * t * p1[j] + 3 * m * t * t * p2[j] + t * t * t * p3[j];
+        pts.push([mix(0), mix(1)]);
+      }
+    };
+    const all = covers.map(spot), last = spot(trail.querySelector('.all .btn'));
+    cubic([-b.left - 30, all[0].top - 70], [all[0].x * 0.5, all[0].top - 150], [all[0].x, all[0].top - 90], [all[0].x, all[0].top + 20]);
+    all.forEach((c, n) => {
+      const to = all[n + 1] || last, gap = to.top - c.end;
+      cubic([c.x, c.end - 20], [c.x, c.end + gap * 0.95], [to.x, to.top - gap * 0.95], [to.x, to.top + 20]);
     });
     path.setAttribute('d', 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'));
-    path.style.strokeWidth = arts[0].getBoundingClientRect().width / 212 * 9;
+    path.style.strokeWidth = 11;
     let L = 0, low = 0;
     reach = pts.map((p, i) => { if (i) L += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); low = Math.max(low, p[1]); return [low, L]; });
     total = L;
@@ -177,7 +203,7 @@
   addEventListener('scroll', pull, { passive: true });
 
   let w = 0;
-  const all = () => { if (innerWidth === w && innerWidth < 800) return; w = innerWidth; layout(); fill(); weave(); };
+  const all = () => { if (innerWidth === w && innerWidth < 800) return; w = innerWidth; layout(); fill(); grow(); weave(); };
   addEventListener('resize', all);
   addEventListener('load', () => { w = 0; all(); });
   document.fonts?.ready.then(() => { w = 0; all(); });

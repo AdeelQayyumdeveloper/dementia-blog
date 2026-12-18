@@ -24,6 +24,7 @@
 .row.over { box-shadow: 0 -4px 0 var(--wool); }
 .row.moving { opacity: 0.4; }
 .grip { cursor: grab; font-size: 1.5rem; line-height: 1; text-align: center; color: var(--soft); user-select: none; }
+.row img { width: 100%; height: 3.6rem; object-fit: cover; }
 .row .art { --thread: 10; padding: 0.3rem; background: var(--butter); border-radius: 0.3rem; }
 .row h2 { font-size: 1.15rem; letter-spacing: 0; line-height: 1.25; }
 .row .acts { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; }
@@ -47,8 +48,9 @@
 .hours { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
 .hours > div { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 0.5rem; align-items: center; }
 .form .hours :is(select, input) { margin: 0; padding-inline: 0.5rem; }
-.photo { display: flex; gap: 1rem; align-items: center; }
-.photo img { width: 6rem; height: 7rem; object-fit: cover; border-radius: 0.3rem; }
+.photo input { max-width: 100%; }
+.photo { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.photo img { width: auto; max-width: 11rem; height: 7rem; object-fit: cover; border-radius: 0.3rem; }
 dialog { width: min(34rem, 100% - 2rem); padding: 1.6rem; border: 2px solid var(--leaf); border-radius: 0.8rem; color: var(--leaf); }
 dialog.wide { width: min(80rem, 100% - 2rem); max-width: none; height: calc(100vh - 3rem); padding: 0.8rem; }
 dialog.wide[open] { display: grid; grid-template-rows: auto 1fr; gap: 0.6rem; }
