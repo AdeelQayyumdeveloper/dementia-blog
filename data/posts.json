@@ -9,7 +9,9 @@
     "description": "What is dementia? The main types — Alzheimer's, vascular, Lewy body and frontotemporal — and what dementia is not.",
     "date": "",
     "status": "published",
-    "featured": true
+    "featured": true,
+    "photo": "images/woman-window.webp",
+    "photoAlt": "An older woman sitting by a window with a tangle of red wool in her lap"
   },
   {
     "slug": "early-signs",
@@ -21,7 +23,9 @@
     "description": "Ten early warning signs of dementia — and how they differ from normal ageing. What to watch for, and what to do next.",
     "date": "",
     "status": "published",
-    "featured": false
+    "featured": false,
+    "photo": "images/keys-fridge.webp",
+    "photoAlt": "House keys left on a fridge shelf beside the milk and eggs"
   },
   {
     "slug": "caring-for-someone",
@@ -33,7 +37,9 @@
     "description": "Practical day-to-day caregiving for someone with dementia: communication, routine, safety at home, and looking after yourself.",
     "date": "",
     "status": "published",
-    "featured": false
+    "featured": false,
+    "photo": "images/cardigan.webp",
+    "photoAlt": "A woman helping an older man button his red cardigan"
   },
   {
     "slug": "reducing-risk",
@@ -45,7 +51,9 @@
     "description": "Evidence-based ways to lower your risk of dementia: exercise, sleep, hearing, social connection and blood pressure.",
     "date": "",
     "status": "published",
-    "featured": false
+    "featured": false,
+    "photo": "images/friends-walking.webp",
+    "photoAlt": "Four older friends laughing as they walk through a park"
   },
   {
     "slug": "talking-to-children",
@@ -57,7 +65,9 @@
     "description": "How to explain dementia to children and teenagers honestly, at the right level for their age, and help them stay close to a grandparent.",
     "date": "",
     "status": "published",
-    "featured": false
+    "featured": false,
+    "photo": "images/red-kite.webp",
+    "photoAlt": "A grandfather and granddaughter flying a red kite on a hill"
   },
   {
     "slug": "dementia-myths",
@@ -69,6 +79,8 @@
     "description": "Six common myths about dementia — and the facts that correct them.",
     "date": "",
     "status": "published",
-    "featured": false
+    "featured": false,
+    "photo": "images/chess.webp",
+    "photoAlt": "An older man laughing over a game of chess with friends"
   }
 ]

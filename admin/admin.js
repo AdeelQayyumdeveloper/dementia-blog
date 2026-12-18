@@ -102,7 +102,8 @@ function clean(html) {
     if (tag === 'br') return '<br>';
     if (tag === 'img') {
       const src = n.dataset.path ? `../${n.dataset.path}` : n.getAttribute('src') || '';
-      return /^(\.\.\/images\/|https:\/\/)/.test(src) ? `<img src="${esc(src)}" alt="${esc(n.alt)}" loading="lazy">` : '';
+      const size = ['width', 'height'].map(k => [k, parseInt(n.getAttribute(k), 10)]).filter(x => x[1] > 0).map(([k, v]) => ` ${k}="${v}"`).join('');
+      return /^(\.\.\/images\/|https:\/\/)/.test(src) ? `<img src="${esc(src)}" alt="${esc(n.alt)}"${size} loading="lazy">` : '';
     }
     if (tag === 'a') {
       const href = n.getAttribute('href') || '';
@@ -160,7 +161,7 @@ const movers = name => `<button class="ghost" data-do="up" type="button" aria-la
 function articles() {
   view.innerHTML = `<div class="head"><h1>Articles</h1><button class="btn" id="new" type="button">Write a new article</button></div>
   <p class="hint">Drag an article by its handle, or use Up and Down, to set the order on the articles page and the home page. The featured article always comes first and is shown largest.</p>
-  <ul class="rows">${db.posts.map(p => `<li class="row"><span class="grip" aria-hidden="true">⠿</span>${art(p.art)}
+  <ul class="rows">${db.posts.map(p => `<li class="row"><span class="grip" aria-hidden="true">⠿</span>${p.photo ? `<img class="cover" src="${esc(urls[p.photo] || `../${p.photo}`)}" alt="">` : art(p.art)}
     <div><h2>${esc(p.title)}</h2><span>${esc(p.category)}, ${readingTime(db.content[p.slug] || '')} minute read</span> ${p.status === 'published' ? '' : '<span class="tag">Draft</span>'}</div>
     <div class="acts">${movers(p.title)}<button class="ghost" data-do="star" type="button" aria-pressed="${!!p.featured}">${p.featured ? 'Featured' : 'Feature'}</button><button class="ghost" data-do="edit" type="button" aria-label="Edit ${esc(p.title)}">Edit</button></div></li>`).join('')}</ul>`;
   $('#new').onclick = () => (location.hash = 'write');
@@ -187,6 +188,8 @@ function editor(post) {
       <label>Drawing<select name="art">${Object.entries(ART).map(([k, a]) => `<option value="${k}" ${k === p.art ? 'selected' : ''}>${a.label}</option>`).join('')}</select></label>
       <label>Visibility<select name="status"><option value="published">Published</option><option value="draft" ${p.status === 'draft' ? 'selected' : ''}>Draft, not on the website</option></select><small>Drafts are hidden from the website, but anyone who opens your public GitHub repository can read them.</small></label>
     </div>
+    <div><span class="field">Main photo</span><div class="photo"><span id="shot"></span><input type="file" id="main-photo" accept="image/*" aria-label="Choose the main photo"><button class="ghost" type="button" id="nophoto">Remove photo</button></div><small class="hint">Shown at the top of the article and wherever it is listed. Wide pictures work best. Without one, the drawing is used.</small></div>
+    ${field('Describe the main photo', 'photoAlt', p.photoAlt || '', '', 'Read aloud to people who can’t see it.')}
     <div><span class="field" id="write-label">Article</span>
       <div class="tools" role="toolbar" aria-label="Formatting">
         <button type="button" data-f="p">Text</button><button type="button" data-f="h2">Heading</button><button type="button" data-f="h3">Small heading</button>
@@ -200,6 +203,11 @@ function editor(post) {
     <div class="save"><button class="btn" type="submit">${isNew ? 'Add article' : 'Keep changes'}</button><button class="ghost" type="button" id="see">Preview</button><button class="ghost" type="button" id="back">Cancel</button>${isNew ? '' : '<button class="ghost danger" type="button" id="del">Delete article</button>'}</div>
   </form>`;
   const form = $('#edit'), write = $('.write');
+  let photo = p.photo || '';
+  const shot = () => { $('#shot').innerHTML = photo ? `<img src="${esc(urls[photo] || `../${photo}`)}" alt="Current main photo">` : 'No photo yet'; $('#nophoto').hidden = !photo; };
+  shot();
+  $('#main-photo').onchange = async e => { if (!e.target.files[0]) return; try { photo = await picture(e.target.files[0], `images/article-${stamp()}.jpg`, 1400); form.photoAlt.value = ''; shot(); form.photoAlt.focus(); } catch (err) { notice(err.message); } };
+  $('#nophoto').onclick = () => { photo = ''; form.photoAlt.value = ''; shot(); };
   $$('img', write).forEach(i => { const path = i.getAttribute('src').replace('../', ''); if (urls[path]) { i.dataset.path = path; i.src = urls[path]; } });
   document.execCommand('defaultParagraphSeparator', false, 'p');
   write.addEventListener('paste', e => {
@@ -250,11 +258,11 @@ function editor(post) {
     for (const k in v) v[k] = v[k].trim();
     let slug = p.slug;
     if (isNew) { const base = slugify(v.title) || 'article'; slug = base; for (let n = 2; slug === 'about' || db.posts.some(x => x.slug === slug); n++) slug = `${base}-${n}`; }
-    return { next: { ...p, ...v, slug, description: isNew || p.summary !== v.summary ? v.summary : p.description }, text: clean(write.innerHTML) };
+    return { next: { ...p, ...v, photo, slug, description: isNew || p.summary !== v.summary ? v.summary : p.description }, text: clean(write.innerHTML) };
   };
   const merged = ({ next, text }) => ({ ...db, posts: (isNew ? [...db.posts, next] : db.posts.map(x => (x === post ? next : x))), content: { ...db.content, [next.slug]: text } });
   $('#see').onclick = () => { const r = read(); r.next.status = 'published'; preview(`posts/${r.next.slug}.html`, merged(r)); };
-  $('#back').onclick = async () => { const r = read(); const same = JSON.stringify(r.next) === JSON.stringify({ ...p, slug: r.next.slug, description: r.next.description }) && r.text === body; if (same || await ask(`<h2>Leave without keeping changes?</h2><p>What you typed here will be lost.</p>${buttons('Leave', true)}`)) leave('articles'); };
+  $('#back').onclick = async () => { const r = read(); const same = JSON.stringify(r.next) === JSON.stringify({ ...p, photoAlt: p.photoAlt || '', photo: p.photo || '', slug: r.next.slug, description: r.next.description }) && r.text === body; if (same || await ask(`<h2>Leave without keeping changes?</h2><p>What you typed here will be lost.</p>${buttons('Leave', true)}`)) leave('articles'); };
   if (!isNew) $('#del').onclick = async () => {
     if (!await ask(`<h2>Delete “${esc(p.title)}”?</h2><p>It will be removed from the website the next time you publish. To hide it and keep it, set it to Draft instead.</p>${buttons('Delete article', true)}`)) return;
     db.posts.splice(db.posts.indexOf(post), 1); delete db.content[p.slug]; leave('articles');
@@ -264,6 +272,7 @@ function editor(post) {
     const bad = $$(':invalid', form).find(x => x.name);
     if (bad) { bad.focus(); return notice(`Fill in “${bad.closest('label').firstChild.textContent}” before you continue.`); }
     const r = read();
+    if (photo && !r.next.photoAlt) { form.photoAlt.focus(); return notice('Describe the main photo in a few words before you continue.'); }
     if (!r.text.trim()) { write.focus(); return notice('The article is empty. Write something before you continue.'); }
     const m = merged(r); db.posts = m.posts; db.content = m.content;
     leave('articles');
